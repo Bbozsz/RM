@@ -41,8 +41,8 @@
     --text: #181816;
     --text-muted: #5f5e58;
     --text-dim: #8a8981;
-    --accent: #7dd3fc;
-    --accent-text: #0b1929;
+    --accent: #38bdf8;
+    --accent-text: #081524;
     --sage: #a7c9a8;
     --sage-text: #112212;
     --active-bg: #181816;
@@ -67,7 +67,7 @@
 
   /* Sidebar */
   .sidebar {
-    width: 248px;
+    width: 252px;
     background: var(--sidebar);
     border-right: 1px solid var(--border);
     display: flex;
@@ -86,15 +86,9 @@
     border-bottom: 1px solid var(--border);
   }
   .brand-left { display: flex; align-items: center; gap: 10px; font-weight: 900; font-size: 0.98rem; letter-spacing: 0.04em; }
-  .logo-grid {
-    width: 22px; height: 22px;
-    display: grid; grid-template-columns: 1fr 1fr; gap: 2.5px;
-  }
+  .logo-grid { width: 22px; height: 22px; display: grid; grid-template-columns: 1fr 1fr; gap: 2.5px; }
   .logo-grid span { border-radius: 3px; }
-  .lg-1 { background: #7dd3fc; }
-  .lg-2 { background: #a7c9a8; }
-  .lg-3 { background: #f87171; }
-  .lg-4 { background: #60a5fa; }
+  .lg-1 { background: #7dd3fc; } .lg-2 { background: #a7c9a8; } .lg-3 { background: #f87171; } .lg-4 { background: #60a5fa; }
 
   .side-search {
     margin: 12px 12px 8px;
@@ -102,341 +96,181 @@
     background: var(--surface);
     border: 1px solid var(--border);
     border-radius: 8px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    color: var(--text-muted);
-    font-size: 0.82rem;
-    cursor: pointer;
+    display: flex; align-items: center; justify-content: space-between;
+    color: var(--text-muted); font-size: 0.82rem; cursor: pointer;
   }
   .side-search:hover { border-color: var(--border-strong); color: var(--text); }
   .kbd {
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 0.7rem;
-    background: var(--surface-2);
-    border: 1px solid var(--border);
-    padding: 1px 5px;
-    border-radius: 4px;
-    color: var(--text-muted);
+    font-family: 'JetBrains Mono', monospace; font-size: 0.7rem;
+    background: var(--surface-2); border: 1px solid var(--border);
+    padding: 1px 5px; border-radius: 4px; color: var(--text-muted);
   }
 
   .nav-scroll { flex: 1; overflow-y: auto; padding: 6px 10px 16px; }
   .nav-item {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: 8px 10px;
-    border-radius: 8px;
-    color: var(--text-muted);
-    font-size: 0.86rem;
-    font-weight: 500;
-    cursor: pointer;
-    margin-bottom: 2px;
-    transition: background 0.12s, color 0.12s;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 8px 10px; border-radius: 8px;
+    color: var(--text-muted); font-size: 0.85rem; font-weight: 500;
+    cursor: pointer; margin-bottom: 2px; transition: background 0.12s, color 0.12s;
   }
   .nav-item:hover { background: var(--surface); color: var(--text); }
   .nav-item.active { background: var(--active-bg); color: var(--active-text); font-weight: 700; }
   .nav-item-left { display: flex; align-items: center; gap: 9px; }
-  .nav-section {
-    font-size: 0.72rem;
-    text-transform: uppercase;
-    letter-spacing: 0.06em;
-    color: var(--text-dim);
-    padding: 14px 10px 6px;
-    font-weight: 700;
-  }
-  .cat-icon {
-    width: 20px; height: 20px; border-radius: 5px;
-    display: inline-flex; align-items: center; justify-content: center;
-    font-size: 0.72rem; font-weight: 800; color: #141413;
-  }
-  .count-pill { font-family: 'JetBrains Mono', monospace; font-size: 0.73rem; color: var(--text-dim); }
+  .nav-section { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--text-dim); padding: 14px 10px 6px; font-weight: 700; }
+  .cat-icon { width: 20px; height: 20px; border-radius: 5px; display: inline-flex; align-items: center; justify-content: center; font-size: 0.72rem; font-weight: 800; color: #141413; }
+  .count-pill { font-family: 'JetBrains Mono', monospace; font-size: 0.72rem; color: var(--text-dim); }
   .nav-item.active .count-pill { color: var(--active-text); opacity: 0.75; }
 
   .side-footer { padding: 12px; border-top: 1px solid var(--border); }
   .btn-accent {
-    width: 100%;
-    background: var(--accent);
-    color: var(--accent-text);
-    border: none;
-    border-radius: 8px;
-    padding: 9px 12px;
-    font-weight: 700;
-    font-size: 0.84rem;
-    cursor: pointer;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 7px;
-    text-decoration: none;
+    width: 100%; background: var(--accent); color: var(--accent-text);
+    border: none; border-radius: 8px; padding: 9px 12px;
+    font-weight: 700; font-size: 0.84rem; cursor: pointer;
+    display: inline-flex; align-items: center; justify-content: center; gap: 7px; text-decoration: none;
   }
   .btn-accent:hover { filter: brightness(1.06); }
 
   /* Main Area */
-  .main {
-    margin-left: 248px;
-    flex: 1;
-    display: flex;
-    flex-direction: column;
-    min-width: 0;
-  }
+  .main { margin-left: 252px; flex: 1; display: flex; flex-direction: column; min-width: 0; }
   .topbar {
-    height: 54px;
-    padding: 0 24px;
-    border-bottom: 1px solid var(--border);
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    position: sticky;
-    top: 0;
-    background: var(--bg);
-    z-index: 30;
+    height: 54px; padding: 0 24px; border-bottom: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: space-between;
+    position: sticky; top: 0; background: var(--bg); z-index: 30;
   }
   .top-left { display: flex; align-items: center; gap: 14px; font-size: 0.86rem; color: var(--text-muted); }
   .mobile-menu-btn { display: none; background: var(--surface); border: 1px solid var(--border); color: var(--text); border-radius: 6px; padding: 5px 9px; cursor: pointer; }
   .top-right { display: flex; align-items: center; gap: 8px; }
   .top-btn {
-    background: var(--surface);
-    border: 1px solid var(--border);
-    color: var(--text);
-    border-radius: 7px;
-    padding: 5px 10px;
-    font-size: 0.8rem;
-    font-weight: 600;
-    cursor: pointer;
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
+    background: var(--surface); border: 1px solid var(--border); color: var(--text);
+    border-radius: 7px; padding: 5px 10px; font-size: 0.8rem; font-weight: 600;
+    cursor: pointer; display: inline-flex; align-items: center; gap: 6px;
   }
   .top-btn:hover { border-color: var(--border-strong); }
   .local-pill {
-    background: var(--sage);
-    color: var(--sage-text);
-    border-radius: 7px;
-    padding: 5px 11px;
-    font-size: 0.78rem;
-    font-weight: 700;
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
+    background: var(--sage); color: var(--sage-text);
+    border-radius: 7px; padding: 5px 11px; font-size: 0.78rem; font-weight: 700;
+    display: inline-flex; align-items: center; gap: 6px;
   }
   .dot-live { width: 7px; height: 7px; border-radius: 50%; background: #166534; display: inline-block; }
 
-  .content { padding: 28px 32px 48px; max-width: 1240px; width: 100%; margin: 0 auto; }
+  .content { padding: 26px 30px 48px; max-width: 1260px; width: 100%; margin: 0 auto; }
   .view { display: none; }
   .view.active { display: block; animation: fadeIn 0.18s ease; }
   @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
 
-  /* Hero Section (Jellykit style) */
-  .hero-grid {
-    display: grid;
-    grid-template-columns: 1.25fr 1fr;
-    gap: 28px;
-    align-items: start;
-    margin-bottom: 28px;
-  }
+  /* Hero */
+  .hero-grid { display: grid; grid-template-columns: 1.22fr 1fr; gap: 26px; align-items: start; margin-bottom: 24px; }
   .meta-pills { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; }
-  .meta-pill {
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: 999px;
-    padding: 4px 11px;
-    font-size: 0.78rem;
-    color: var(--text-muted);
-    display: inline-flex; align-items: center; gap: 6px;
-  }
-  .hero-kicker { display: flex; align-items: center; gap: 10px; font-size: 1.35rem; font-weight: 800; margin-bottom: 6px; }
-  .tag-original {
-    background: var(--accent); color: var(--accent-text);
-    font-size: 0.72rem; font-weight: 800; padding: 3px 9px; border-radius: 999px;
-  }
-  .hero-title {
-    font-size: clamp(2.2rem, 4.4vw, 3.35rem);
-    font-weight: 900;
-    line-height: 1.06;
-    letter-spacing: -0.03em;
-    margin: 0 0 12px;
-  }
-  .hero-subline {
-    font-size: clamp(1.25rem, 2.2vw, 1.65rem);
-    font-weight: 800;
-    margin: 0 0 16px;
-    display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
-  }
-  .hl-yellow {
-    background: var(--accent);
-    color: var(--accent-text);
-    padding: 2px 10px;
-    border-radius: 6px;
-  }
-  .hero-desc { color: var(--text-muted); font-size: 0.94rem; line-height: 1.6; max-width: 560px; margin-bottom: 22px; }
+  .meta-pill { background: var(--surface); border: 1px solid var(--border); border-radius: 999px; padding: 4px 11px; font-size: 0.78rem; color: var(--text-muted); display: inline-flex; align-items: center; gap: 6px; }
+  .hero-kicker { display: flex; align-items: center; gap: 10px; font-size: 1.3rem; font-weight: 800; margin-bottom: 6px; }
+  .tag-original { background: var(--accent); color: var(--accent-text); font-size: 0.72rem; font-weight: 800; padding: 3px 9px; border-radius: 999px; }
+  .hero-title { font-size: clamp(2.1rem, 4.2vw, 3.25rem); font-weight: 900; line-height: 1.06; letter-spacing: -0.03em; margin: 0 0 12px; }
+  .hero-subline { font-size: clamp(1.2rem, 2.1vw, 1.6rem); font-weight: 800; margin: 0 0 16px; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .hl-accent { background: var(--accent); color: var(--accent-text); padding: 2px 10px; border-radius: 6px; }
+  .hero-desc { color: var(--text-muted); font-size: 0.92rem; line-height: 1.6; max-width: 560px; margin-bottom: 20px; }
   .hero-desc strong { color: var(--text); }
   .hero-actions { display: flex; gap: 10px; flex-wrap: wrap; }
   .btn-dark {
-    background: var(--surface);
-    color: var(--text);
-    border: 1px solid var(--border);
-    border-radius: 8px;
-    padding: 10px 16px;
-    font-weight: 600;
-    font-size: 0.86rem;
-    cursor: pointer;
-    display: inline-flex; align-items: center; gap: 8px;
-    text-decoration: none;
+    background: var(--surface); color: var(--text); border: 1px solid var(--border);
+    border-radius: 8px; padding: 10px 15px; font-weight: 600; font-size: 0.85rem;
+    cursor: pointer; display: inline-flex; align-items: center; gap: 7px; text-decoration: none;
   }
   .btn-dark:hover { border-color: var(--border-strong); background: var(--surface-2); }
   .btn-accent-inline {
-    background: var(--accent);
-    color: var(--accent-text);
-    border: none;
-    border-radius: 8px;
-    padding: 10px 18px;
-    font-weight: 700;
-    font-size: 0.86rem;
-    cursor: pointer;
-    display: inline-flex; align-items: center; gap: 8px;
+    background: var(--accent); color: var(--accent-text); border: none;
+    border-radius: 8px; padding: 10px 17px; font-weight: 700; font-size: 0.85rem;
+    cursor: pointer; display: inline-flex; align-items: center; gap: 7px; text-decoration: none;
   }
   .btn-accent-inline:hover { filter: brightness(1.06); }
 
-  /* Right Bento Card */
-  .bento-box {
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: 14px;
-    padding: 16px;
-  }
-  .bento-top {
-    background: var(--surface-2);
-    border: 1px solid var(--border);
-    border-radius: 10px;
-    padding: 11px 14px;
-    display: flex; align-items: center; justify-content: space-between;
-    font-size: 0.82rem;
-    margin-bottom: 12px;
-  }
-  .bento-label { font-size: 0.74rem; color: var(--text-dim); margin: 8px 2px 10px; font-weight: 600; }
+  /* Bento */
+  .bento-box { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 16px; }
+  .bento-top { background: var(--surface-2); border: 1px solid var(--border); border-radius: 10px; padding: 10px 14px; display: flex; align-items: center; justify-content: space-between; font-size: 0.82rem; margin-bottom: 12px; }
+  .bento-label { font-size: 0.72rem; color: var(--text-dim); margin: 6px 2px 10px; font-weight: 700; letter-spacing: 0.05em; }
   .bento-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-  .bento-item {
-    background: var(--bg);
-    border: 1px solid var(--border);
-    border-radius: 10px;
-    padding: 12px;
-    cursor: pointer;
-    transition: border-color 0.15s;
-  }
+  .bento-item { background: var(--bg); border: 1px solid var(--border); border-radius: 10px; padding: 12px; cursor: pointer; transition: border-color 0.15s; }
   .bento-item:hover { border-color: var(--accent); }
-  .bi-head { display: flex; align-items: center; justify-content: space-between; font-size: 0.82rem; font-weight: 700; margin-bottom: 4px; }
-  .bi-val { font-family: 'JetBrains Mono', monospace; font-size: 1.15rem; font-weight: 800; margin: 4px 0 2px; }
-  .bi-sub { font-size: 0.74rem; color: var(--text-muted); line-height: 1.35; }
+  .bi-head { display: flex; align-items: center; justify-content: space-between; font-size: 0.8rem; font-weight: 700; margin-bottom: 4px; }
+  .bi-val { font-family: 'JetBrains Mono', monospace; font-size: 1.12rem; font-weight: 800; margin: 4px 0 2px; }
+  .bi-sub { font-size: 0.73rem; color: var(--text-muted); line-height: 1.35; }
 
-  /* Quick Launch Banner (like Jellykit's Drop anything card) */
-  .drop-card {
-    background: linear-gradient(135deg, rgba(125,211,252,0.13), rgba(56,189,248,0.05));
-    border: 1px solid var(--border-strong);
+  /* Drop CSV Zone (Jellykit style) */
+  .drop-zone {
+    background: linear-gradient(135deg, rgba(125,211,252,0.13), rgba(56,189,248,0.04));
+    border: 2px dashed var(--border-strong);
     border-radius: 14px;
-    padding: 22px 24px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 18px;
-    flex-wrap: wrap;
+    padding: 26px 24px;
+    text-align: center;
     cursor: pointer;
-  }
-  .drop-card:hover { border-color: var(--accent); }
-  .tag-row { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 10px; }
-  .mini-tag {
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 0.72rem;
-    background: var(--surface);
-    border: 1px solid var(--border);
-    padding: 3px 8px;
-    border-radius: 5px;
-    color: var(--text-muted);
-  }
-
-  /* Simulator Controls & KPIs */
-  .card {
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: 12px;
-    padding: 18px;
+    transition: border-color 0.15s, background 0.15s;
     margin-bottom: 18px;
   }
-  .controls-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 16px; }
+  .drop-zone:hover, .drop-zone.dragover {
+    border-color: var(--accent);
+    background: rgba(125,211,252,0.18);
+  }
+  .drop-plus {
+    width: 44px; height: 44px; margin: 0 auto 10px;
+    border-radius: 10px; background: var(--surface); border: 1px solid var(--border-strong);
+    display: flex; align-items: center; justify-content: center; font-size: 1.5rem; font-weight: 700; color: var(--accent);
+  }
+  .tag-row { display: flex; gap: 6px; flex-wrap: wrap; justify-content: center; margin-top: 12px; }
+  .mini-tag { font-family: 'JetBrains Mono', monospace; font-size: 0.72rem; background: var(--surface); border: 1px solid var(--border); padding: 3px 8px; border-radius: 5px; color: var(--text-muted); }
+
+  /* Cards, Controls, KPIs */
+  .card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 18px; margin-bottom: 18px; }
+  .controls-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; }
   .ctrl-label { display: block; font-size: 0.8rem; color: var(--text-muted); font-weight: 600; margin-bottom: 6px; }
   select, input[type=range] {
-    width: 100%;
-    background: var(--bg);
-    color: var(--text);
-    border: 1px solid var(--border-strong);
-    border-radius: 8px;
-    padding: 9px 10px;
-    font-size: 0.86rem;
-    font-family: inherit;
+    width: 100%; background: var(--bg); color: var(--text);
+    border: 1px solid var(--border-strong); border-radius: 8px; padding: 9px 10px; font-size: 0.85rem; font-family: inherit;
   }
   input[type=range] { padding: 4px 0; accent-color: var(--accent); border: none; background: transparent; }
 
-  .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(185px, 1fr)); gap: 12px; margin-bottom: 18px; }
-  .kpi {
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: 12px;
-    padding: 15px;
-  }
+  .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; margin-bottom: 18px; }
+  .kpi { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 14px; }
   .kpi-t { font-size: 0.78rem; color: var(--text-muted); font-weight: 600; }
-  .kpi-v { font-family: 'JetBrains Mono', monospace; font-size: 1.45rem; font-weight: 800; margin: 6px 0 3px; }
-  .kpi-s { font-size: 0.74rem; color: var(--text-dim); }
+  .kpi-v { font-family: 'JetBrains Mono', monospace; font-size: 1.4rem; font-weight: 800; margin: 6px 0 3px; }
+  .kpi-s { font-size: 0.73rem; color: var(--text-dim); }
 
   /* Tables & Badges */
   .panel-head { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 14px; }
   .panel-head h3 { margin: 0; font-size: 1rem; font-weight: 700; }
   .filter-bar { display: flex; gap: 6px; flex-wrap: wrap; }
-  .f-btn {
-    background: var(--bg); color: var(--text-muted);
-    border: 1px solid var(--border); border-radius: 7px;
-    padding: 6px 11px; font-size: 0.78rem; font-weight: 600; cursor: pointer;
-  }
+  .f-btn { background: var(--bg); color: var(--text-muted); border: 1px solid var(--border); border-radius: 7px; padding: 6px 11px; font-size: 0.78rem; font-weight: 600; cursor: pointer; }
   .f-btn.active, .f-btn:hover { background: var(--active-bg); color: var(--active-text); border-color: var(--active-bg); }
   .table-wrap { overflow-x: auto; }
-  table { width: 100%; border-collapse: collapse; font-size: 0.84rem; }
-  th, td { text-align: left; padding: 10px 10px; border-bottom: 1px solid var(--border); white-space: nowrap; }
-  th { color: var(--text-muted); font-size: 0.78rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.03em; }
+  table { width: 100%; border-collapse: collapse; font-size: 0.83rem; }
+  th, td { text-align: left; padding: 9px 10px; border-bottom: 1px solid var(--border); white-space: nowrap; }
+  th { color: var(--text-muted); font-size: 0.75rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.03em; }
   td.mono { font-family: 'JetBrains Mono', monospace; }
-  .badge { display: inline-block; padding: 3px 9px; border-radius: 6px; font-size: 0.75rem; font-weight: 700; }
+  .badge { display: inline-block; padding: 3px 8px; border-radius: 6px; font-size: 0.74rem; font-weight: 700; }
   .b-green { background: rgba(74,222,128,0.14); color: var(--green); }
   .b-red { background: rgba(248,113,113,0.14); color: var(--red); }
   .b-yellow { background: rgba(251,191,36,0.16); color: var(--yellow); }
+  .exp-pill {
+    display: inline-block; font-family: 'JetBrains Mono', monospace; font-size: 0.71rem;
+    background: var(--surface-2); border: 1px solid var(--border);
+    padding: 2px 6px; border-radius: 5px; margin-right: 4px; color: var(--text);
+  }
+  .exp-hi { border-color: rgba(248,113,113,0.45); color: var(--red); }
+  .exp-md { border-color: rgba(251,191,36,0.45); color: var(--yellow); }
 
   /* Figures Grid */
   .fig-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(380px, 1fr)); gap: 16px; }
-  .fig-card {
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: 12px;
-    padding: 14px;
-    cursor: zoom-in;
-  }
+  .fig-card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 14px; cursor: zoom-in; }
   .fig-card:hover { border-color: var(--accent); }
   .fig-card img { width: 100%; border-radius: 8px; background: #fff; display: block; }
   .fig-title { font-weight: 700; font-size: 0.9rem; margin: 10px 0 4px; }
   .fig-desc { font-size: 0.8rem; color: var(--text-muted); line-height: 1.45; }
 
-  /* Lightbox & Command Palette Modal */
-  .modal-bg {
-    position: fixed; inset: 0; background: rgba(0,0,0,0.75);
-    display: none; align-items: center; justify-content: center; z-index: 100; padding: 20px;
-  }
+  /* Modals */
+  .modal-bg { position: fixed; inset: 0; background: rgba(0,0,0,0.75); display: none; align-items: center; justify-content: center; z-index: 100; padding: 20px; }
   .modal-bg.open { display: flex; }
-  .cmd-box {
-    width: 100%; max-width: 520px; background: var(--surface);
-    border: 1px solid var(--border-strong); border-radius: 12px; overflow: hidden;
-  }
-  .cmd-input {
-    width: 100%; padding: 14px 16px; background: transparent; border: none;
-    border-bottom: 1px solid var(--border); color: var(--text); font-size: 0.95rem; outline: none;
-  }
-  .cmd-list { max-height: 280px; overflow-y: auto; padding: 6px; }
-  .cmd-opt { padding: 9px 12px; border-radius: 7px; cursor: pointer; font-size: 0.86rem; display: flex; justify-content: space-between; }
+  .cmd-box { width: 100%; max-width: 520px; background: var(--surface); border: 1px solid var(--border-strong); border-radius: 12px; overflow: hidden; }
+  .cmd-input { width: 100%; padding: 14px 16px; background: transparent; border: none; border-bottom: 1px solid var(--border); color: var(--text); font-size: 0.95rem; outline: none; }
+  .cmd-list { max-height: 300px; overflow-y: auto; padding: 6px; }
+  .cmd-opt { padding: 9px 12px; border-radius: 7px; cursor: pointer; font-size: 0.85rem; display: flex; justify-content: space-between; }
   .cmd-opt:hover { background: var(--surface-2); }
   .lightbox-img { max-width: 92vw; max-height: 88vh; border-radius: 10px; background: #fff; }
 
@@ -446,7 +280,7 @@
     .sidebar.open { transform: translateX(0); }
     .main { margin-left: 0; }
     .mobile-menu-btn { display: inline-flex; }
-    .content { padding: 20px 16px 40px; }
+    .content { padding: 18px 14px 40px; }
   }
 </style>
 </head>
@@ -462,7 +296,7 @@
       </div>
       <span>IDSKIT</span>
     </div>
-    <span class="kbd">RM</span>
+    <span class="kbd">RM v2</span>
   </div>
 
   <div class="side-search" onclick="openCmd()">
@@ -476,19 +310,28 @@
     </div>
     <div class="nav-item" data-view="sim" onclick="switchView('sim')">
       <span class="nav-item-left">🛡️ <span data-i18n="nav_sim">จำลองตรวจจับ (Simulator)</span></span>
+      <span class="count-pill">XAI</span>
+    </div>
+    <div class="nav-item" data-view="csv" onclick="switchView('csv')">
+      <span class="nav-item-left">📂 <span data-i18n="nav_csv">อัปโหลด CSV (Drop CSV)</span></span>
+      <span class="count-pill">LIVE</span>
     </div>
     <div class="nav-item" data-view="figs" onclick="switchView('figs')">
       <span class="nav-item-left">📊 <span data-i18n="nav_figs">กราฟผลการทดลอง</span></span>
-      <span class="count-pill">4</span>
+      <span class="count-pill">6</span>
     </div>
     <div class="nav-item" data-view="stats" onclick="switchView('stats')">
-      <span class="nav-item-left">📐 <span data-i18n="nav_stats">ผลสถิติ (6 Seeds)</span></span>
-      <span class="count-pill">p&lt;.05</span>
+      <span class="nav-item-left">📐 <span data-i18n="nav_stats">ผลสถิติและเทียบโมเดล</span></span>
+      <span class="count-pill">4</span>
     </div>
 
     <div class="nav-section" data-i18n="nav_quick">ทางลัดชุดทดลอง</div>
     <div class="nav-item" onclick="jumpSim('ood','hybrid')">
       <span class="nav-item-left"><span class="cat-icon" style="background:#f87171">Z</span> Zero-Day (OOD)</span>
+      <span class="count-pill">2,000</span>
+    </div>
+    <div class="nav-item" onclick="jumpSim('adv','hybrid')">
+      <span class="nav-item-left"><span class="cat-icon" style="background:#c084fc">A</span> Adversarial (PGD)</span>
       <span class="count-pill">2,000</span>
     </div>
     <div class="nav-item" onclick="jumpSim('id','hybrid')">
@@ -499,20 +342,14 @@
       <span class="nav-item-left"><span class="cat-icon" style="background:#7dd3fc">B</span> Baseline (Temp.)</span>
       <span class="count-pill">ECE</span>
     </div>
-    <div class="nav-item" onclick="jumpSim('ood','maha')">
-      <span class="nav-item-left"><span class="cat-icon" style="background:#60a5fa">M</span> Mahalanobis OOD</span>
-      <span class="count-pill">32-D</span>
-    </div>
   </div>
 
   <div class="side-footer">
-    <a class="btn-accent" href="https://github.com/Bbozsz/RM" target="_blank">
-      ⭐ GitHub Repository
-    </a>
+    <a class="btn-accent" href="https://github.com/Bbozsz/RM" target="_blank">⭐ GitHub Repository</a>
   </div>
 </aside>
 
-<!-- Main Content -->
+<!-- Main Area -->
 <div class="main">
   <header class="topbar">
     <div class="top-left">
@@ -522,18 +359,18 @@
     </div>
     <div class="top-right">
       <button class="top-btn" onclick="toggleLang()">🌐 <span id="langBadge">TH</span></button>
-      <div class="local-pill"><span class="dot-live"></span> Browser Engine</div>
+      <div class="local-pill"><span class="dot-live"></span> Browser MLP Engine</div>
       <button class="top-btn" onclick="toggleTheme()" id="themeBtn">☀️</button>
     </div>
   </header>
 
   <main class="content">
-    <!-- VIEW 1: HOME / OVERVIEW -->
+    <!-- ==================== VIEW 1: HOME ==================== -->
     <section class="view active" id="view-home">
       <div class="hero-grid">
         <div>
           <div class="meta-pills">
-            <span class="meta-pill"><span style="color:#4ade80">●</span> Runs in your browser</span>
+            <span class="meta-pill"><span style="color:#4ade80">●</span> Runs PyTorch MLP in your browser</span>
             <span class="meta-pill">🎓 CP KKU • Research Methodology</span>
           </div>
           <div class="hero-kicker">
@@ -543,68 +380,66 @@
           <h1 class="hero-title" data-i18n="hero_title">Trustworthy AI<br/>Security.</h1>
           <div class="hero-subline">
             <span data-i18n="hero_sub">Right in your</span>
-            <span class="hl-yellow">browser.</span>
+            <span class="hl-accent">browser.</span>
           </div>
           <p class="hero-desc" data-i18n="hero_desc">
-            งานวิจัย <strong>AI Confidence and Security Reliability</strong> — ประเมินความน่าเชื่อถือของค่าความมั่นใจ (Confidence Calibration) ภายใต้การโจมตี <strong>Zero-Day (OOD Shift)</strong> บนชุดข้อมูล CIC-IDS2017 พร้อมกลไก <strong>Hybrid Mahalanobis Gate</strong> ให้ AI รู้จักปฏิเสธการตัดสินใจเมื่อไม่มั่นใจ
+            งานวิจัย <strong>AI Confidence and Security Reliability</strong> — ประเมินความน่าเชื่อถือของค่าความมั่นใจภายใต้ <strong>Zero-Day (OOD)</strong>, <strong>Adversarial Attack (FGSM/PGD)</strong> และเปรียบเทียบ <strong>MLP vs. XGBoost vs. Random Forest</strong> พร้อม <strong>Hybrid Mahalanobis Gate + Explainable Top-3 Features</strong>
           </p>
           <div class="hero-actions">
-            <button class="btn-accent-inline" onclick="switchView('sim')">🛡️ <span data-i18n="btn_launch">เปิดระบบจำลอง Real-Time</span></button>
-            <button class="btn-dark" onclick="switchView('figs')">📊 <span data-i18n="btn_figs">ดูกราฟวิจัย (4 รูป)</span></button>
-            <button class="btn-dark" onclick="switchView('stats')">📐 <span data-i18n="btn_stats">ตารางสถิติ 6 Seeds</span></button>
+            <button class="btn-accent-inline" onclick="switchView('csv')">📂 <span data-i18n="btn_csv">ลากวางไฟล์ CSV วิเคราะห์สด</span></button>
+            <button class="btn-dark" onclick="switchView('sim')">🛡️ <span data-i18n="btn_launch">จำลองตรวจจับ (XAI)</span></button>
+            <button class="btn-dark" onclick="switchView('figs')">📊 <span data-i18n="btn_figs">กราฟวิจัย (6 รูป)</span></button>
+            <button class="btn-dark" onclick="switchView('stats')">📐 <span data-i18n="btn_stats">ตารางสถิติ</span></button>
           </div>
         </div>
 
-        <!-- Right Bento Summary Card -->
         <div class="bento-box">
           <div class="bento-top">
-            <span><strong>PyTorch MLP</strong> • 52 Features → 32-D Latent</span>
-            <span style="color:var(--accent);font-weight:700">CIC-IDS2017</span>
+            <span><strong>MLP • XGBoost • RF</strong> • CIC-IDS2017</span>
+            <span style="color:var(--accent);font-weight:700">6 Seeds</span>
           </div>
-          <div class="bento-label">KEY EXPERIMENTAL FINDINGS (6 RANDOM SEEDS)</div>
+          <div class="bento-label">KEY EXPERIMENTAL FINDINGS</div>
           <div class="bento-grid">
             <div class="bento-item" onclick="switchView('stats')">
-              <div class="bi-head"><span>ID Calibration</span><span style="color:var(--green)">↓ 87%</span></div>
-              <div class="bi-val" style="color:var(--green)">0.00016</div>
-              <div class="bi-sub">ECE บนสภาพแวดล้อมเดิม (p = 0.03125)</div>
-            </div>
-            <div class="bento-item" onclick="switchView('stats')">
-              <div class="bi-head"><span>Zero-Day Collapse</span><span style="color:var(--red)">↑ 144×</span></div>
-              <div class="bi-val" style="color:var(--red)">0.1836</div>
-              <div class="bi-sub">Post-hoc Calibration แย่ลงทุกวิธีบน OOD</div>
+              <div class="bi-head"><span>All Models Fail OOD</span><span style="color:var(--red)">Universal</span></div>
+              <div class="bi-val" style="color:var(--red)">0.182–0.184</div>
+              <div class="bi-sub">OOD ECE พังทั้ง MLP, XGBoost และ RF</div>
             </div>
             <div class="bento-item" onclick="switchView('figs')">
-              <div class="bi-head"><span>Hybrid OOD Gate</span><span style="color:var(--accent)">-67.3%</span></div>
-              <div class="bi-val" style="color:var(--accent)">0.0499</div>
-              <div class="bi-sub">OOD AURC ลดจาก 0.1526 → 0.0499</div>
+              <div class="bi-head"><span>Hybrid OOD Gate</span><span style="color:var(--green)">-67.3%</span></div>
+              <div class="bi-val" style="color:var(--green)">0.0499</div>
+              <div class="bi-sub">ลด OOD AURC จาก 0.1526 → 0.0499</div>
             </div>
             <div class="bento-item" onclick="switchView('figs')">
-              <div class="bi-head"><span>Zero-Day AUROC</span><span style="color:var(--blue)">+16.4%</span></div>
-              <div class="bi-val" style="color:var(--blue)">0.7266</div>
-              <div class="bi-sub">แยกทราฟฟิก Zero-Day ออกจาก ID</div>
+              <div class="bi-head"><span>Adversarial PGD</span><span style="color:var(--purple)">AUROC</span></div>
+              <div class="bi-val" style="color:var(--purple)">0.9182</div>
+              <div class="bi-sub">ตรวจจับ PGD-10 (ε=0.1) ด้วย Hybrid Gate</div>
+            </div>
+            <div class="bento-item" onclick="switchView('csv')">
+              <div class="bi-head"><span>Explainable XAI</span><span style="color:var(--accent)">Top-3</span></div>
+              <div class="bi-val" style="color:var(--accent)">Client-Side</div>
+              <div class="bi-sub">รัน MLP + บอกฟีเจอร์ผิดปกติสดบนเว็บ</div>
             </div>
           </div>
         </div>
       </div>
 
-      <div class="drop-card" onclick="switchView('sim')">
-        <div>
-          <div style="font-size:1.15rem;font-weight:800;margin-bottom:4px">⚡ Interactive Uncertainty-Aware IDS Simulator</div>
-          <div style="color:var(--text-muted);font-size:0.86rem">ทดลองสลับโหมด Baseline vs. Hybrid Mahalanobis Gate และปรับโควต้าส่งเคสให้ผู้เชี่ยวชาญแบบ Real-Time บน 4,000 Network Flows จริง</div>
-          <div class="tag-row">
-            <span class="mini-tag">Temperature Scaling</span>
-            <span class="mini-tag">Platt Scaling</span>
-            <span class="mini-tag">Isotonic Regression</span>
-            <span class="mini-tag">MC Dropout</span>
-            <span class="mini-tag">Mahalanobis OOD</span>
-            <span class="mini-tag">Selective Classification</span>
-          </div>
+      <!-- Jellykit-style Drop Anything Banner -->
+      <div class="drop-zone" onclick="switchView('csv')">
+        <div class="drop-plus">+</div>
+        <div style="font-size:1.2rem;font-weight:800;margin-bottom:4px">Drop any CIC-IDS2017 CSV file</div>
+        <div style="color:var(--text-muted);font-size:0.86rem">วิเคราะห์ทราฟฟิกเครือข่ายสดๆ บนเบราว์เซอร์ด้วย PyTorch MLP + Mahalanobis OOD Gate + บอกเหตุผล Top-3 ฟีเจอร์ (ข้อมูลไม่ออกจากเครื่องคุณ)</div>
+        <div class="tag-row">
+          <span class="mini-tag">CSV (52 Features)</span>
+          <span class="mini-tag">PyTorch MLP (Folded)</span>
+          <span class="mini-tag">Mahalanobis 32-D</span>
+          <span class="mini-tag">Explainable Top-3</span>
+          <span class="mini-tag">Export CSV</span>
         </div>
-        <button class="btn-accent-inline">OPEN →</button>
       </div>
     </section>
 
-    <!-- VIEW 2: LIVE SIMULATOR -->
+    <!-- ==================== VIEW 2: LIVE SIMULATOR + XAI ==================== -->
     <section class="view" id="view-sim">
       <div class="card">
         <div class="controls-grid">
@@ -612,6 +447,7 @@
             <label class="ctrl-label">1. สภาพแวดล้อมทราฟฟิก (Traffic Scenario)</label>
             <select id="splitSel">
               <option value="ood">Out-of-Distribution (Zero-Day: Web Attacks, Bots, PortScan)</option>
+              <option value="adv">Adversarial Evasion (PGD-10, ε = 0.10 + Clean Normal)</option>
               <option value="id">In-Distribution (Known Attacks + Normal Traffic)</option>
             </select>
           </div>
@@ -640,7 +476,7 @@
 
       <div class="card">
         <div class="panel-head">
-          <h3>Network Flow Inspector (2,000 Flows จากชุดทดสอบจริง)</h3>
+          <h3>Network Flow Inspector + Explainable Top-3 Anomaly Features</h3>
           <div class="filter-bar" id="filterBtns">
             <button class="f-btn active" data-f="mixed">ผสม (Attack + Normal)</button>
             <button class="f-btn" data-f="abstain">🟡 เฉพาะส่งตรวจ</button>
@@ -653,11 +489,11 @@
             <thead>
               <tr>
                 <th>Flow #</th>
-                <th>Ground Truth</th>
-                <th>Calibrated P(Attack)</th>
-                <th>Mahalanobis OOD</th>
-                <th>Hybrid Score</th>
-                <th>System Decision</th>
+                <th>Truth</th>
+                <th>P(Attack)</th>
+                <th>Maha OOD</th>
+                <th>Decision</th>
+                <th>Explainable Anomaly Reasons (Top-3 |z|-score)</th>
               </tr>
             </thead>
             <tbody id="flowTable"></tbody>
@@ -666,13 +502,71 @@
       </div>
     </section>
 
-    <!-- VIEW 3: RESEARCH FIGURES -->
+    <!-- ==================== VIEW 3: DROP CSV ANALYZER ==================== -->
+    <section class="view" id="view-csv">
+      <div class="drop-zone" id="csvDropZone">
+        <input type="file" id="csvFileInput" accept=".csv" style="display:none" />
+        <div class="drop-plus">+</div>
+        <div style="font-size:1.15rem;font-weight:800;margin-bottom:4px">ลากไฟล์ CSV มาวางที่นี่ หรือคลิกเพื่อเลือกไฟล์</div>
+        <div style="color:var(--text-muted);font-size:0.84rem;margin-bottom:14px">ประมวลผลด้วย PyTorch MLP (Folded) + RobustScaler + 32-D Mahalanobis สดในเบราว์เซอร์ 100%</div>
+        <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;" onclick="event.stopPropagation()">
+          <button class="btn-accent-inline" onclick="loadSampleCSV()">⚡ ทดลองใช้ sample_flows.csv (620 Flows)</button>
+          <a class="btn-dark" href="sample_flows.csv" download>⬇️ ดาวน์โหลดไฟล์ตัวอย่าง (.csv)</a>
+          <select id="csvBudgetSel" style="width:auto;min-width:170px" onchange="rerunCSV()">
+            <option value="5">Cal Budget: 5% (เข้มงวดน้อย)</option>
+            <option value="10" selected>Cal Budget: 10% (แนะนำ)</option>
+            <option value="20">Cal Budget: 20% (เข้มงวดกลาง)</option>
+            <option value="30">Cal Budget: 30% (เข้มงวดสูง)</option>
+          </select>
+          <button class="btn-dark" id="btnExportCSV" onclick="exportCSV()" style="display:none">💾 Export ผลลัพธ์ (.csv)</button>
+        </div>
+        <div id="csvStatus" style="margin-top:10px;font-size:0.82rem;color:var(--accent);font-weight:600"></div>
+      </div>
+
+      <div id="csvResultsArea" style="display:none">
+        <div class="kpi-grid">
+          <div class="kpi"><div class="kpi-t">📦 จำนวน Flows ทั้งหมด</div><div class="kpi-v" id="cTotal">-</div><div class="kpi-s" id="cTime">-</div></div>
+          <div class="kpi"><div class="kpi-t">🟢 Auto-Allow (Benign)</div><div class="kpi-v" style="color:var(--green)" id="cBenign">-</div><div class="kpi-s">ปล่อยผ่านอัตโนมัติ</div></div>
+          <div class="kpi"><div class="kpi-t">🔴 Auto-Block (Attack)</div><div class="kpi-v" style="color:var(--red)" id="cAttack">-</div><div class="kpi-s">บล็อกอัตโนมัติ</div></div>
+          <div class="kpi"><div class="kpi-t">🟡 Abstain (Escalate)</div><div class="kpi-v" style="color:var(--yellow)" id="cAbstain">-</div><div class="kpi-s" id="cThr">-</div></div>
+        </div>
+
+        <div class="card">
+          <div class="panel-head">
+            <h3>ผลการคัดกรองจากไฟล์ CSV (แสดงสูงสุด 40 แถวแรก — กด Export เพื่อดูทั้งหมด)</h3>
+            <div class="filter-bar" id="csvFilterBtns">
+              <button class="f-btn active" data-cf="all">ทั้งหมด</button>
+              <button class="f-btn" data-cf="abstain">🟡 เฉพาะส่งตรวจ</button>
+              <button class="f-btn" data-cf="attack">🔴 เฉพาะบล็อก</button>
+              <button class="f-btn" data-cf="benign">🟢 เฉพาะปล่อยผ่าน</button>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Row</th>
+                  <th>Label / Scenario</th>
+                  <th>P(Attack)</th>
+                  <th>Hybrid Score</th>
+                  <th>Decision</th>
+                  <th>Explainable Top-3 Anomaly Features</th>
+                </tr>
+              </thead>
+              <tbody id="csvTable"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 4: RESEARCH FIGURES (6 PLOTS) ==================== -->
     <section class="view" id="view-figs">
       <div class="fig-grid">
         <div class="fig-card" onclick="openLightbox('img/reliability_diagram.png')">
           <img src="img/reliability_diagram.png" alt="Reliability Diagram" />
           <div class="fig-title">รูปที่ 1: Reliability Diagrams (ID vs. Zero-Day Shift)</div>
-          <div class="fig-desc">แสดงความแม่นยำจริงเทียบกับความมั่นใจของโมเดล บน OOD โมเดลมั่นใจ 100% แต่ความแม่นยำจริงตกลงเหลือ ~81.5%</div>
+          <div class="fig-desc">บน OOD โมเดลมั่นใจ 100% แต่ความแม่นยำจริงตกลงเหลือ ~81.5% พิสูจน์ปัญหา Overconfidence</div>
         </div>
         <div class="fig-card" onclick="openLightbox('img/defense_risk_coverage.png')">
           <img src="img/defense_risk_coverage.png" alt="Defense Risk Coverage" />
@@ -687,46 +581,72 @@
         <div class="fig-card" onclick="openLightbox('img/ood_score_distributions.png')">
           <img src="img/ood_score_distributions.png" alt="OOD Score Distributions" />
           <div class="fig-title">รูปที่ 4: OOD Uncertainty Score Distributions</div>
-          <div class="fig-desc">Hybrid Gate แยกการกระจายตัวของ Zero-Day Attacks ออกจาก Known ID Traffic ได้ชัดเจน (AUROC = 0.7266)</div>
+          <div class="fig-desc">Hybrid Gate แยกการกระจายตัวของ Zero-Day Attacks ออกจาก Known ID Traffic (AUROC = 0.7266)</div>
+        </div>
+        <div class="fig-card" onclick="openLightbox('img/adversarial_robustness.png')">
+          <img src="img/adversarial_robustness.png" alt="Adversarial Robustness" />
+          <div class="fig-title">รูปที่ 5: Adversarial Evasion (FGSM &amp; PGD-10) vs. Abstention</div>
+          <div class="fig-desc">ประเมินการหลบเลี่ยงด้วย FGSM/PGD-10: Hybrid Gate ตรวจจับการปรับแต่งได้ที่ AUROC 0.9182 (ε=0.1) และลด Silent Miss</div>
+        </div>
+        <div class="fig-card" onclick="openLightbox('img/model_comparison.png')">
+          <img src="img/model_comparison.png" alt="Model Family Comparison" />
+          <div class="fig-title">รูปที่ 6: Model Family Comparison (MLP vs. XGBoost vs. RF)</div>
+          <div class="fig-desc">พิสูจน์ว่าปัญหา Zero-Day Overconfidence (ECE ≈ 0.182–0.184) เกิดขึ้นกับทุกตระกูลโมเดล ไม่ใช่แค่ Deep Learning</div>
         </div>
       </div>
     </section>
 
-    <!-- VIEW 4: STATISTICAL TABLES -->
+    <!-- ==================== VIEW 5: STATISTICAL TABLES ==================== -->
     <section class="view" id="view-stats">
       <div class="card">
-        <div class="panel-head"><h3>ตารางที่ 1: ผลเฉลี่ย ± 95% Confidence Interval (n = 6 Random Seeds)</h3></div>
+        <div class="panel-head"><h3>ตารางที่ 1: ผลเฉลี่ย ± 95% CI จาก 6 Seeds + Wilcoxon Signed-Rank Test</h3></div>
         <div class="table-wrap">
           <table>
             <thead>
-              <tr><th>Split</th><th>Method</th><th>ECE</th><th>ACE</th><th>Brier Score</th><th>NLL</th><th>AURC</th></tr>
+              <tr><th>Split</th><th>Method</th><th>ECE (Mean ± 95% CI)</th><th>Brier Score</th><th>NLL</th><th>AURC</th><th>Wilcoxon p</th></tr>
             </thead>
             <tbody>
-              <tr><td>ID_Test</td><td>Uncalibrated</td><td class="mono">0.00127 ± 0.00030</td><td class="mono">0.00113 ± 0.00034</td><td class="mono">0.00075 ± 0.00001</td><td class="mono">0.00380 ± 0.00034</td><td class="mono">0.00001</td></tr>
-              <tr><td>ID_Test</td><td>Temperature Scaling</td><td class="mono" style="color:var(--green)">0.00025 ± 0.00003</td><td class="mono">0.00033 ± 0.00008</td><td class="mono">0.00075 ± 0.00001</td><td class="mono">0.00298 ± 0.00008</td><td class="mono">0.00001</td></tr>
-              <tr><td>ID_Test</td><td>Platt Scaling</td><td class="mono" style="color:var(--green)">0.00025 ± 0.00002</td><td class="mono">0.00031 ± 0.00010</td><td class="mono">0.00075 ± 0.00001</td><td class="mono">0.00297 ± 0.00008</td><td class="mono">0.00001</td></tr>
-              <tr><td>ID_Test</td><td><strong>Isotonic Regression</strong></td><td class="mono" style="color:var(--green)"><strong>0.00016 ± 0.00004</strong></td><td class="mono"><strong>0.00002 ± 0.00001</strong></td><td class="mono"><strong>0.00074 ± 0.00001</strong></td><td class="mono"><strong>0.00273 ± 0.00006</strong></td><td class="mono">0.00001</td></tr>
-              <tr><td>OOD_Test</td><td>Uncalibrated</td><td class="mono">0.18220 ± 0.00044</td><td class="mono">0.18198 ± 0.00054</td><td class="mono">0.18306 ± 0.00046</td><td class="mono">1.21274 ± 0.04588</td><td class="mono">0.12498</td></tr>
-              <tr><td>OOD_Test</td><td>Temperature Scaling</td><td class="mono" style="color:var(--red)">0.18360 ± 0.00034</td><td class="mono">0.18342 ± 0.00033</td><td class="mono">0.18377 ± 0.00033</td><td class="mono">1.63286 ± 0.02534</td><td class="mono">0.12498</td></tr>
-              <tr><td>OOD_Test</td><td>Platt Scaling</td><td class="mono" style="color:var(--red)">0.18360 ± 0.00035</td><td class="mono">0.18340 ± 0.00032</td><td class="mono">0.18377 ± 0.00033</td><td class="mono">1.62983 ± 0.02895</td><td class="mono">0.12498</td></tr>
-              <tr><td>OOD_Test</td><td>Isotonic Regression</td><td class="mono" style="color:var(--red)">0.18357 ± 0.00042</td><td class="mono">0.18342 ± 0.00048</td><td class="mono">0.18359 ± 0.00045</td><td class="mono" style="color:var(--red)">2.69641 ± 0.21449</td><td class="mono" style="color:var(--red)">0.17895</td></tr>
+              <tr><td>ID_Test</td><td>Uncalibrated</td><td class="mono">0.00127 ± 0.00030</td><td class="mono">0.00075</td><td class="mono">0.00380</td><td class="mono">0.00001</td><td class="mono">—</td></tr>
+              <tr><td>ID_Test</td><td>Temperature Scaling</td><td class="mono" style="color:var(--green)">0.00025 ± 0.00003</td><td class="mono">0.00075</td><td class="mono">0.00298</td><td class="mono">0.00001</td><td class="mono" style="color:var(--green)">0.03125*</td></tr>
+              <tr><td>ID_Test</td><td>Platt Scaling</td><td class="mono" style="color:var(--green)">0.00025 ± 0.00002</td><td class="mono">0.00075</td><td class="mono">0.00297</td><td class="mono">0.00001</td><td class="mono" style="color:var(--green)">0.03125*</td></tr>
+              <tr><td>ID_Test</td><td><strong>Isotonic Regression</strong></td><td class="mono" style="color:var(--green)"><strong>0.00016 ± 0.00004</strong></td><td class="mono"><strong>0.00074</strong></td><td class="mono"><strong>0.00273</strong></td><td class="mono">0.00001</td><td class="mono" style="color:var(--green)"><strong>0.03125*</strong></td></tr>
+              <tr><td>OOD_Test</td><td>Uncalibrated</td><td class="mono">0.18220 ± 0.00044</td><td class="mono">0.18306</td><td class="mono">1.21274</td><td class="mono">0.12498</td><td class="mono">—</td></tr>
+              <tr><td>OOD_Test</td><td>Temperature Scaling</td><td class="mono" style="color:var(--red)">0.18360 ± 0.00034</td><td class="mono">0.18377</td><td class="mono">1.63286</td><td class="mono">0.12498</td><td class="mono" style="color:var(--red)">0.03125*</td></tr>
+              <tr><td>OOD_Test</td><td>Platt Scaling</td><td class="mono" style="color:var(--red)">0.18360 ± 0.00035</td><td class="mono">0.18377</td><td class="mono">1.62983</td><td class="mono">0.12498</td><td class="mono" style="color:var(--red)">0.03125*</td></tr>
+              <tr><td>OOD_Test</td><td>Isotonic Regression</td><td class="mono" style="color:var(--red)">0.18357 ± 0.00042</td><td class="mono">0.18359</td><td class="mono" style="color:var(--red)">2.69641</td><td class="mono" style="color:var(--red)">0.17895</td><td class="mono" style="color:var(--red)">0.03125*</td></tr>
             </tbody>
           </table>
         </div>
       </div>
 
       <div class="card">
-        <div class="panel-head"><h3>ตารางที่ 2: การเปรียบเทียบกลไก Uncertainty-Aware OOD Defense</h3></div>
+        <div class="panel-head"><h3>ตารางที่ 2: เปรียบเทียบตระกูลโมเดล — PyTorch MLP vs. XGBoost vs. Random Forest (Seeds 42–44)</h3></div>
         <div class="table-wrap">
           <table>
             <thead>
-              <tr><th>Abstention Mechanism</th><th>ID AURC</th><th>OOD AURC (↓)</th><th>Reduction</th><th>Zero-Day Detection AUROC (↑)</th></tr>
+              <tr><th>Model Family</th><th>ID ECE (Uncal → Iso)</th><th>OOD ECE (Uncal → Temp)</th><th>OOD NLL (Uncal → Iso)</th><th>OOD Recall</th><th>OOD AURC (Temp / Iso)</th></tr>
             </thead>
             <tbody>
-              <tr><td>Calibrated Confidence (Baseline)</td><td class="mono">0.0000</td><td class="mono">0.1526</td><td class="mono">—</td><td class="mono">0.5624</td></tr>
-              <tr><td>MC Dropout Entropy (K = 20)</td><td class="mono">0.0000</td><td class="mono">0.1056</td><td class="mono">-30.8%</td><td class="mono">0.6788</td></tr>
-              <tr><td>Mahalanobis OOD Score (32-D)</td><td class="mono">0.0000</td><td class="mono" style="color:var(--green)">0.0499</td><td class="mono" style="color:var(--green)">-67.3%</td><td class="mono">0.7265</td></tr>
-              <tr><td><strong>Hybrid Uncertainty Gate (Proposed)</strong></td><td class="mono"><strong>0.0000</strong></td><td class="mono" style="color:var(--green)"><strong>0.0499</strong></td><td class="mono" style="color:var(--green)"><strong>-67.3%</strong></td><td class="mono" style="color:var(--green)"><strong>0.7266</strong></td></tr>
+              <tr><td><strong>PyTorch MLP</strong></td><td class="mono">0.00140 → 0.00016</td><td class="mono" style="color:var(--red)">0.18224 → 0.18377</td><td class="mono">1.188 → 2.600</td><td class="mono">0.24%</td><td class="mono">0.1239 / 0.1688</td></tr>
+              <tr><td><strong>XGBoost (Hist)</strong></td><td class="mono">0.00008 → 0.00006</td><td class="mono" style="color:var(--red)">0.18191 → 0.18187</td><td class="mono">2.462 → 2.892</td><td class="mono">0.75%</td><td class="mono">0.1195 / 0.1810</td></tr>
+              <tr><td><strong>Random Forest</strong></td><td class="mono">0.00099 → 0.00009</td><td class="mono" style="color:var(--red)">0.18191 → 0.18334</td><td class="mono">1.484 → 2.762</td><td class="mono">0.16%</td><td class="mono">0.1497 / 0.1732</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="panel-head"><h3>ตารางที่ 3: กลไก Uncertainty-Aware OOD Defense &amp; Adversarial Robustness (PGD-10)</h3></div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Abstention Mechanism</th><th>ID AURC</th><th>Zero-Day OOD AURC (↓)</th><th>Zero-Day AUROC (↑)</th><th>PGD-10 (ε=0.1) Silent Miss @10%</th><th>PGD-10 (ε=0.5) Silent Miss @10%</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Calibrated Confidence (Baseline)</td><td class="mono">0.0000</td><td class="mono">0.1526</td><td class="mono">0.5624</td><td class="mono">1.86%</td><td class="mono" style="color:var(--red)">88.31%</td></tr>
+              <tr><td>MC Dropout Entropy (K = 20)</td><td class="mono">0.0000</td><td class="mono">0.1056 (-30.8%)</td><td class="mono">0.6788</td><td class="mono">—</td><td class="mono">—</td></tr>
+              <tr><td><strong>Hybrid Uncertainty Gate (Proposed)</strong></td><td class="mono"><strong>0.0000</strong></td><td class="mono" style="color:var(--green)"><strong>0.0499 (-67.3%)</strong></td><td class="mono" style="color:var(--green)"><strong>0.7266</strong></td><td class="mono" style="color:var(--green)"><strong>0.98%</strong></td><td class="mono" style="color:var(--green)"><strong>58.88%</strong></td></tr>
+              <tr><td>Union Gate (Conf OR Maha)</td><td class="mono">0.0000</td><td class="mono">—</td><td class="mono">—</td><td class="mono" style="color:var(--green)"><strong>0.64%</strong></td><td class="mono">69.46%</td></tr>
             </tbody>
           </table>
         </div>
@@ -735,62 +655,51 @@
   </main>
 </div>
 
-<!-- Command Palette Modal (Ctrl+K) -->
+<!-- Command Palette Modal -->
 <div class="modal-bg" id="cmdModal" onclick="if(event.target===this) closeCmd()">
   <div class="cmd-box">
-    <input class="cmd-input" id="cmdInput" placeholder="พิมพ์คำสั่งหรือชื่อหน้า... (เช่น Simulator, Zero-Day, Figures, Stats)" oninput="filterCmd()" />
+    <input class="cmd-input" id="cmdInput" placeholder="พิมพ์คำสั่ง... (เช่น CSV, Adversarial, Zero-Day, Figures, Stats)" oninput="filterCmd()" />
     <div class="cmd-list" id="cmdList"></div>
   </div>
 </div>
 
-<!-- Image Lightbox Modal -->
+<!-- Lightbox Modal -->
 <div class="modal-bg" id="imgModal" onclick="this.classList.remove('open')">
   <img class="lightbox-img" id="lightboxImg" src="" alt="Preview" />
 </div>
 
 <script src="data.js"></script>
+<script src="model.js"></script>
+<script src="engine.js"></script>
 <script>
 let currentFilter = 'mixed';
+let currentCsvFilter = 'all';
 let currentLang = 'th';
+let lastCsvText = null;
+let lastCsvResults = null;
 
 const I18N = {
   th: {
-    search: 'ค้นหาเมนู...',
-    nav_home: 'หน้าแรก (Overview)',
-    nav_sim: 'จำลองตรวจจับ (Simulator)',
-    nav_figs: 'กราฟผลการทดลอง',
-    nav_stats: 'ผลสถิติ (6 Seeds)',
-    nav_quick: 'ทางลัดชุดทดลอง',
-    hero_title: 'Trustworthy AI<br/>Security.',
-    hero_sub: 'Right in your',
-    hero_desc: 'งานวิจัย <strong>AI Confidence and Security Reliability</strong> — ประเมินความน่าเชื่อถือของค่าความมั่นใจ (Confidence Calibration) ภายใต้การโจมตี <strong>Zero-Day (OOD Shift)</strong> บนชุดข้อมูล CIC-IDS2017 พร้อมกลไก <strong>Hybrid Mahalanobis Gate</strong> ให้ AI รู้จักปฏิเสธการตัดสินใจเมื่อไม่มั่นใจ',
-    btn_launch: 'เปิดระบบจำลอง Real-Time',
-    btn_figs: 'ดูกราฟวิจัย (4 รูป)',
-    btn_stats: 'ตารางสถิติ 6 Seeds',
+    search: 'ค้นหาเมนู...', nav_home: 'หน้าแรก (Overview)', nav_sim: 'จำลองตรวจจับ (Simulator)',
+    nav_csv: 'อัปโหลด CSV (Drop CSV)', nav_figs: 'กราฟผลการทดลอง', nav_stats: 'ผลสถิติและเทียบโมเดล',
+    nav_quick: 'ทางลัดชุดทดลอง', hero_title: 'Trustworthy AI<br/>Security.', hero_sub: 'Right in your',
+    hero_desc: 'งานวิจัย <strong>AI Confidence and Security Reliability</strong> — ประเมินความน่าเชื่อถือของค่าความมั่นใจภายใต้ <strong>Zero-Day (OOD)</strong>, <strong>Adversarial Attack (FGSM/PGD)</strong> และเปรียบเทียบ <strong>MLP vs. XGBoost vs. Random Forest</strong> พร้อม <strong>Hybrid Mahalanobis Gate + Explainable Top-3 Features</strong>',
+    btn_csv: 'ลากวางไฟล์ CSV วิเคราะห์สด', btn_launch: 'จำลองตรวจจับ (XAI)', btn_figs: 'กราฟวิจัย (6 รูป)', btn_stats: 'ตารางสถิติ',
   },
   en: {
-    search: 'Search everything...',
-    nav_home: 'Home (Overview)',
-    nav_sim: 'Live Simulator',
-    nav_figs: 'Research Figures',
-    nav_stats: 'Statistics (6 Seeds)',
-    nav_quick: 'Quick Scenarios',
-    hero_title: 'Trustworthy AI<br/>Security.',
-    hero_sub: 'Right in your',
-    hero_desc: 'Research prototype for <strong>AI Confidence and Security Reliability</strong> — evaluating post-hoc Confidence Calibration under <strong>Zero-Day (OOD) shift</strong> on CIC-IDS2017, featuring our <strong>Hybrid Mahalanobis Uncertainty Gate</strong> for safe selective abstention.',
-    btn_launch: 'Launch Live Simulator',
-    btn_figs: 'View 4 Figures',
-    btn_stats: '6-Seed Stats & Wilcoxon',
+    search: 'Search everything...', nav_home: 'Home (Overview)', nav_sim: 'Live Simulator',
+    nav_csv: 'Drop CSV Analyzer', nav_figs: 'Research Figures', nav_stats: 'Stats & Models',
+    nav_quick: 'Quick Scenarios', hero_title: 'Trustworthy AI<br/>Security.', hero_sub: 'Right in your',
+    hero_desc: 'Research prototype for <strong>AI Confidence and Security Reliability</strong> — evaluating post-hoc calibration under <strong>Zero-Day (OOD)</strong> and <strong>FGSM/PGD Adversarial Evasion</strong> across <strong>MLP, XGBoost, and Random Forest</strong>, with our client-side <strong>Hybrid Mahalanobis Gate + Explainable Top-3 Reasons</strong>.',
+    btn_csv: 'Drop CSV Live Analyzer', btn_launch: 'Live Simulator (XAI)', btn_figs: '6 Research Figures', btn_stats: 'Stats & Models',
   }
 };
 
 function switchView(name) {
   document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
   document.getElementById('view-' + name).classList.add('active');
-  document.querySelectorAll('.nav-item[data-view]').forEach(n => {
-    n.classList.toggle('active', n.dataset.view === name);
-  });
-  const titles = { home: 'Overview', sim: 'Live Simulator', figs: 'Research Figures', stats: 'Statistical Results' };
+  document.querySelectorAll('.nav-item[data-view]').forEach(n => n.classList.toggle('active', n.dataset.view === name));
+  const titles = { home: 'Overview', sim: 'Live Simulator (XAI)', csv: 'Drop CSV Analyzer', figs: 'Research Figures (6)', stats: 'Statistics & Model Comparison' };
   document.getElementById('breadcrumb').textContent = titles[name] || 'Overview';
   document.getElementById('sidebar').classList.remove('open');
   if (name === 'sim') renderSim();
@@ -813,46 +722,40 @@ function toggleLang() {
   currentLang = currentLang === 'th' ? 'en' : 'th';
   document.getElementById('langBadge').textContent = currentLang.toUpperCase();
   const dict = I18N[currentLang];
-  document.querySelectorAll('[data-i18n]').forEach(el => {
-    const k = el.getAttribute('data-i18n');
-    if (dict[k]) el.innerHTML = dict[k];
-  });
+  document.querySelectorAll('[data-i18n]').forEach(el => { const k = el.getAttribute('data-i18n'); if (dict[k]) el.innerHTML = dict[k]; });
 }
 
-function openLightbox(src) {
-  document.getElementById('lightboxImg').src = src;
-  document.getElementById('imgModal').classList.add('open');
+function openLightbox(src) { document.getElementById('lightboxImg').src = src; document.getElementById('imgModal').classList.add('open'); }
+
+function renderExpPills(expArr, featNames) {
+  return expArr.map(([idx, z]) => {
+    const cls = Math.abs(z) >= 3.0 ? 'exp-pill exp-hi' : (Math.abs(z) >= 1.5 ? 'exp-pill exp-md' : 'exp-pill');
+    const sign = z >= 0 ? '+' : '';
+    const shortName = featNames[idx].replace('Packet Length', 'PktLen').replace('Destination', 'Dst').replace('Average', 'Avg');
+    return `<span class="${cls}" title="${featNames[idx]} (z=${sign}${z}σ)">${shortName} ${sign}${z}σ</span>`;
+  }).join('');
 }
 
 // Command Palette
 const CMDS = [
   { label: '🏠 Home / Overview', action: () => switchView('home') },
-  { label: '🛡️ Live Simulator — Zero-Day (Hybrid Gate)', action: () => jumpSim('ood', 'hybrid') },
-  { label: '⚠️ Live Simulator — Zero-Day (Baseline Overconfidence)', action: () => jumpSim('ood', 'baseline') },
-  { label: '✅ Live Simulator — In-Distribution (Known Traffic)', action: () => jumpSim('id', 'hybrid') },
-  { label: '📊 Research Figures (4 Publication Plots)', action: () => switchView('figs') },
-  { label: '📐 Statistical Results (6-Seed 95% CI & Wilcoxon)', action: () => switchView('stats') },
+  { label: '📂 Drop CSV Analyzer (Run PyTorch MLP in Browser)', action: () => switchView('csv') },
+  { label: '🛡️ Simulator — Zero-Day OOD (Hybrid Gate + XAI)', action: () => jumpSim('ood', 'hybrid') },
+  { label: '⚡ Simulator — Adversarial PGD-10 (Hybrid Gate + XAI)', action: () => jumpSim('adv', 'hybrid') },
+  { label: '✅ Simulator — In-Distribution (Known Traffic)', action: () => jumpSim('id', 'hybrid') },
+  { label: '📊 Research Figures (All 6 Publication Plots)', action: () => switchView('figs') },
+  { label: '📐 Statistics: 6-Seed CI, Wilcoxon, XGBoost/RF, FGSM/PGD', action: () => switchView('stats') },
   { label: '🌗 Toggle Dark / Light Theme', action: () => toggleTheme() },
   { label: '🌐 Switch Language (TH / EN)', action: () => toggleLang() },
 ];
-
-function openCmd() {
-  document.getElementById('cmdModal').classList.add('open');
-  const inp = document.getElementById('cmdInput');
-  inp.value = '';
-  filterCmd();
-  inp.focus();
-}
+function openCmd() { document.getElementById('cmdModal').classList.add('open'); const i = document.getElementById('cmdInput'); i.value = ''; filterCmd(); i.focus(); }
 function closeCmd() { document.getElementById('cmdModal').classList.remove('open'); }
 function filterCmd() {
   const q = document.getElementById('cmdInput').value.toLowerCase();
-  const list = document.getElementById('cmdList');
-  list.innerHTML = CMDS.filter(c => c.label.toLowerCase().includes(q)).map((c, idx) =>
-    `<div class="cmd-opt" onclick="runCmd(${CMDS.indexOf(c)})"><span>${c.label}</span><span class="kbd">↵</span></div>`
-  ).join('');
+  document.getElementById('cmdList').innerHTML = CMDS.filter(c => c.label.toLowerCase().includes(q))
+    .map(c => `<div class="cmd-opt" onclick="runCmd(${CMDS.indexOf(c)})"><span>${c.label}</span><span class="kbd">↵</span></div>`).join('');
 }
 function runCmd(idx) { closeCmd(); CMDS[idx].action(); }
-
 document.addEventListener('keydown', e => {
   if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); openCmd(); }
   if (e.key === 'Escape') { closeCmd(); document.getElementById('imgModal').classList.remove('open'); }
@@ -861,9 +764,7 @@ document.addEventListener('keydown', e => {
 // Simulator Engine
 function quantile(arr, q) {
   const sorted = [...arr].sort((a, b) => a - b);
-  const pos = (sorted.length - 1) * q;
-  const base = Math.floor(pos);
-  const rest = pos - base;
+  const pos = (sorted.length - 1) * q, base = Math.floor(pos), rest = pos - base;
   return sorted[base + 1] !== undefined ? sorted[base] + rest * (sorted[base + 1] - sorted[base]) : sorted[base];
 }
 
@@ -875,25 +776,24 @@ function renderSim() {
   document.getElementById('budgetVal').textContent = budgetPct;
 
   const sp = window.IDS_DEMO_DATA.splits[split];
+  const featNames = window.IDS_DEMO_DATA.features;
   const score = mode === 'hybrid' ? sp.uh : (mode === 'maha' ? sp.um : sp.uc);
   const n = sp.y.length;
   const thr = budgetPct > 0 ? quantile(score, 1.0 - budgetPct / 100.0) : Infinity;
 
   let nBenign = 0, nAttack = 0, nAbstain = 0, accTotal = 0, accErrors = 0, attTotal = 0, attSafe = 0;
   const rows = [];
-
   for (let i = 0; i < n; i++) {
     const isAbstain = budgetPct > 0 && score[i] >= thr;
     const pred = sp.pred[i], y = sp.y[i];
     let decision = 'BENIGN';
     if (isAbstain) { nAbstain++; decision = 'ABSTAIN'; }
     else {
-      accTotal++;
-      if (pred !== y) accErrors++;
+      accTotal++; if (pred !== y) accErrors++;
       if (pred === 1) { nAttack++; decision = 'ATTACK'; } else { nBenign++; decision = 'BENIGN'; }
     }
     if (y === 1) { attTotal++; if (isAbstain || pred === 1) attSafe++; }
-    rows.push({ idx: i, y, p: sp.p[i], um: sp.um[i], uh: sp.uh[i], pred, isAbstain, decision });
+    rows.push({ idx: i, y, p: sp.p[i], um: sp.um[i], exp: sp.exp[i], pred, isAbstain, decision });
   }
 
   document.getElementById('kBenign').textContent = `${nBenign.toLocaleString()} (${(100*nBenign/n).toFixed(1)}%)`;
@@ -916,16 +816,114 @@ function renderSim() {
   tbody.innerHTML = shown.map(s => {
     const gt = s.y === 1 ? '<span class="badge b-red">Attack</span>' : '<span class="badge b-green">Normal</span>';
     const dec = s.decision === 'ABSTAIN'
-      ? '<span class="badge b-yellow">🟡 UNCERTAIN (Escalate)</span>'
+      ? '<span class="badge b-yellow">🟡 UNCERTAIN</span>'
       : (s.decision === 'ATTACK' ? '<span class="badge b-red">🔴 BLOCK</span>' : '<span class="badge b-green">🟢 ALLOW</span>');
     return `<tr>
       <td class="mono">#${s.idx}</td><td>${gt}</td>
       <td class="mono">${(s.p*100).toFixed(2)}%</td>
-      <td class="mono">${s.um.toFixed(3)}</td>
-      <td class="mono">${s.uh.toFixed(3)}</td>
+      <td class="mono">${s.um.toFixed(2)}</td>
       <td>${dec}</td>
+      <td>${renderExpPills(s.exp, featNames)}</td>
     </tr>`;
   }).join('');
+}
+
+// Drop CSV Analyzer Logic
+const dropZone = document.getElementById('csvDropZone');
+const fileInput = document.getElementById('csvFileInput');
+dropZone.addEventListener('click', () => fileInput.click());
+dropZone.addEventListener('dragover', e => { e.preventDefault(); dropZone.classList.add('dragover'); });
+dropZone.addEventListener('dragleave', () => dropZone.classList.remove('dragover'));
+dropZone.addEventListener('drop', e => {
+  e.preventDefault(); dropZone.classList.remove('dragover');
+  if (e.dataTransfer.files.length) handleCSVFile(e.dataTransfer.files[0]);
+});
+fileInput.addEventListener('change', e => { if (e.target.files.length) handleCSVFile(e.target.files[0]); });
+
+function handleCSVFile(file) {
+  const reader = new FileReader();
+  reader.onload = ev => { lastCsvText = ev.target.result; runCSVAnalysis(file.name); };
+  reader.readAsText(file);
+}
+
+async function loadSampleCSV() {
+  document.getElementById('csvStatus').textContent = 'กำลังโหลด sample_flows.csv ...';
+  try {
+    const resp = await fetch('sample_flows.csv');
+    if (!resp.ok) throw new Error('HTTP ' + resp.status);
+    lastCsvText = await resp.text();
+    runCSVAnalysis('sample_flows.csv');
+  } catch (err) {
+    document.getElementById('csvStatus').textContent = 'หมายเหตุ: หากเปิดไฟล์ผ่าน file:// โดยตรง ให้กด "ดาวน์โหลดไฟล์ตัวอย่าง (.csv)" แล้วลากมาวางด้านบนครับ (' + err.message + ')';
+  }
+}
+
+function rerunCSV() { if (lastCsvText) runCSVAnalysis('current CSV'); }
+
+function runCSVAnalysis(filename) {
+  const t0 = performance.now();
+  try {
+    const budgetKey = document.getElementById('csvBudgetSel').value;
+    const { results, thr } = window.IDSEngine.scoreCSV(lastCsvText, window.IDS_MODEL, budgetKey);
+    const ms = (performance.now() - t0).toFixed(1);
+    lastCsvResults = results;
+
+    const n = results.length;
+    const nB = results.filter(r => r.decision === 'BENIGN').length;
+    const nA = results.filter(r => r.decision === 'ATTACK').length;
+    const nU = results.filter(r => r.decision === 'ABSTAIN').length;
+
+    document.getElementById('csvStatus').textContent = `✅ วิเคราะห์ "${filename}" สำเร็จ (${n.toLocaleString()} flows ใน ${ms} ms)`;
+    document.getElementById('cTotal').textContent = n.toLocaleString();
+    document.getElementById('cTime').textContent = `ใช้เวลา ${ms} ms บนเบราว์เซอร์`;
+    document.getElementById('cBenign').textContent = `${nB} (${(100*nB/n).toFixed(1)}%)`;
+    document.getElementById('cAttack').textContent = `${nA} (${(100*nA/n).toFixed(1)}%)`;
+    document.getElementById('cAbstain').textContent = `${nU} (${(100*nU/n).toFixed(1)}%)`;
+    document.getElementById('cThr').textContent = `Cal Threshold τ = ${thr.toFixed(3)}`;
+    document.getElementById('csvResultsArea').style.display = 'block';
+    document.getElementById('btnExportCSV').style.display = 'inline-flex';
+    renderCSVTable();
+  } catch (err) {
+    document.getElementById('csvStatus').textContent = '❌ เกิดข้อผิดพลาด: ' + err.message;
+  }
+}
+
+function renderCSVTable() {
+  if (!lastCsvResults) return;
+  const feats = window.IDS_MODEL.features;
+  let rows = lastCsvResults;
+  if (currentCsvFilter === 'abstain') rows = rows.filter(r => r.decision === 'ABSTAIN');
+  else if (currentCsvFilter === 'attack') rows = rows.filter(r => r.decision === 'ATTACK');
+  else if (currentCsvFilter === 'benign') rows = rows.filter(r => r.decision === 'BENIGN');
+
+  document.getElementById('csvTable').innerHTML = rows.slice(0, 40).map(r => {
+    const dec = r.decision === 'ABSTAIN'
+      ? '<span class="badge b-yellow">🟡 UNCERTAIN</span>'
+      : (r.decision === 'ATTACK' ? '<span class="badge b-red">🔴 BLOCK</span>' : '<span class="badge b-green">🟢 ALLOW</span>');
+    return `<tr>
+      <td class="mono">#${r.idx}</td>
+      <td><strong>${r.label}</strong> <span style="color:var(--text-dim);font-size:0.75rem">(${r.scenario})</span></td>
+      <td class="mono">${(r.p*100).toFixed(2)}%</td>
+      <td class="mono">${r.u_hyb.toFixed(3)}</td>
+      <td>${dec}</td>
+      <td>${renderExpPills(r.exp, feats)}</td>
+    </tr>`;
+  }).join('');
+}
+
+function exportCSV() {
+  if (!lastCsvResults) return;
+  const feats = window.IDS_MODEL.features;
+  const header = 'Row,Label,Scenario,Calibrated_P_Attack,Mahalanobis_OOD,Hybrid_Score,Decision,Top1_Feature,Top2_Feature,Top3_Feature\n';
+  const body = lastCsvResults.map(r => {
+    const e = r.exp.map(([i, z]) => `${feats[i]} (${z >= 0 ? '+' : ''}${z}s)`);
+    return `${r.idx},"${r.label}","${r.scenario}",${r.p.toFixed(6)},${r.u_maha.toFixed(4)},${r.u_hyb.toFixed(4)},${r.decision},"${e[0]}","${e[1]}","${e[2]}"`;
+  }).join('\n');
+  const blob = new Blob([header + body], { type: 'text/csv;charset=utf-8;' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'uncertainty_aware_ids_predictions.csv';
+  a.click();
 }
 
 document.getElementById('splitSel').addEventListener('change', renderSim);
@@ -934,9 +932,13 @@ document.getElementById('budgetSlider').addEventListener('input', renderSim);
 document.querySelectorAll('#filterBtns button').forEach(btn => {
   btn.addEventListener('click', () => {
     document.querySelectorAll('#filterBtns button').forEach(b => b.classList.remove('active'));
-    btn.classList.add('active');
-    currentFilter = btn.dataset.f;
-    renderSim();
+    btn.classList.add('active'); currentFilter = btn.dataset.f; renderSim();
+  });
+});
+document.querySelectorAll('#csvFilterBtns button').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('#csvFilterBtns button').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active'); currentCsvFilter = btn.dataset.cf; renderCSVTable();
   });
 });
 
