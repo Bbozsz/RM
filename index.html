@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Uncertainty-Aware IDS | AI Confidence & Security Reliability</title>
+<style>
+  :root {
+    --bg: #0b1120; --card: #111827; --card2: #162033; --border: #1f2937;
+    --text: #f3f4f6; --muted: #9ca3af;
+    --green: #10b981; --red: #ef4444; --yellow: #f59e0b; --blue: #3b82f6; --purple: #a855f7;
+  }
+  * { box-sizing: border-box; font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; }
+  body { margin: 0; background: var(--bg); color: var(--text); padding: 20px; }
+  .container { max-width: 1280px; margin: 0 auto; }
+  header { display: flex; justify-content: space-between; align-items: flex-start; border-bottom: 1px solid var(--border); padding-bottom: 16px; margin-bottom: 20px; flex-wrap: wrap; gap: 12px; }
+  h1 { margin: 0; font-size: 1.5rem; letter-spacing: -0.01em; }
+  .subtitle { color: var(--muted); font-size: 0.9rem; margin-top: 5px; }
+  .pill { background: rgba(59,130,246,0.16); color: #60a5fa; border: 1px solid rgba(59,130,246,0.35); padding: 6px 12px; border-radius: 999px; font-size: 0.8rem; font-weight: 600; }
+  .controls { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 16px; margin-bottom: 18px; }
+  label { display: block; font-size: 0.84rem; color: var(--muted); margin-bottom: 6px; font-weight: 600; }
+  select, input[type=range] { width: 100%; background: #1f2937; color: var(--text); border: 1px solid #374151; border-radius: 8px; padding: 9px 10px; font-size: 0.9rem; }
+  .kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(195px, 1fr)); gap: 14px; margin-bottom: 18px; }
+  .kpi { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 16px; }
+  .kpi .k-label { font-size: 0.8rem; color: var(--muted); }
+  .kpi .k-val { font-size: 1.55rem; font-weight: 700; margin-top: 6px; }
+  .kpi .k-sub { font-size: 0.78rem; color: var(--muted); margin-top: 4px; }
+  .c-green { color: var(--green); } .c-red { color: var(--red); } .c-yellow { color: var(--yellow); } .c-blue { color: var(--blue); }
+  .panel { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 18px; margin-bottom: 20px; }
+  .panel-head { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 12px; }
+  .panel-head h3 { margin: 0; font-size: 1.05rem; }
+  .btn-group { display: flex; gap: 6px; flex-wrap: wrap; }
+  button { background: #1f2937; color: var(--text); border: 1px solid #374151; border-radius: 8px; padding: 6px 12px; font-size: 0.82rem; cursor: pointer; font-weight: 600; }
+  button.active, button:hover { background: var(--blue); border-color: var(--blue); color: #fff; }
+  .table-wrap { overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
+  th, td { text-align: left; padding: 9px 10px; border-bottom: 1px solid var(--border); white-space: nowrap; }
+  th { color: var(--muted); font-weight: 600; }
+  .badge { display: inline-block; padding: 3px 9px; border-radius: 999px; font-size: 0.78rem; font-weight: 700; }
+  .b-green { background: rgba(16,185,129,0.16); color: var(--green); }
+  .b-red { background: rgba(239,68,68,0.16); color: var(--red); }
+  .b-yellow { background: rgba(245,158,11,0.18); color: var(--yellow); }
+  .plots { display: grid; grid-template-columns: repeat(auto-fit, minmax(360px, 1fr)); gap: 16px; }
+  .plot-card { background: var(--card2); border: 1px solid var(--border); border-radius: 10px; padding: 10px; }
+  .plot-card img { width: 100%; border-radius: 6px; background: #fff; display: block; }
+  .plot-cap { font-size: 0.83rem; color: var(--muted); margin-top: 8px; text-align: center; }
+  footer { text-align: center; color: var(--muted); font-size: 0.82rem; padding: 10px 0 20px; }
+</style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <div>
+      <h1>🛡️ Uncertainty-Aware Intrusion Detection System (IDS)</h1>
+      <div class="subtitle">AI Confidence Calibration &amp; Selective Classification Research Prototype — College of Computing, Khon Kaen University</div>
+    </div>
+    <div class="pill">CIC-IDS2017 • PyTorch MLP • Mahalanobis OOD Gate</div>
+  </header>
+
+  <div class="controls">
+    <div>
+      <label>1. สภาพแวดล้อมทราฟฟิก (Traffic Scenario)</label>
+      <select id="splitSel">
+        <option value="ood">Out-of-Distribution (Zero-Day: Web Attacks, Bots, PortScan)</option>
+        <option value="id">In-Distribution (Known Attacks + Normal Traffic)</option>
+      </select>
+    </div>
+    <div>
+      <label>2. กลไกคัดกรองความไม่แน่นอน (Abstention Mechanism)</label>
+      <select id="modeSel">
+        <option value="hybrid">Proposed: Hybrid Uncertainty Gate (Confidence + Mahalanobis)</option>
+        <option value="maha">Mahalanobis OOD Distance Only</option>
+        <option value="baseline">Baseline: Calibrated Confidence Only (Temp. Scaling)</option>
+      </select>
+    </div>
+    <div>
+      <label>3. โควต้าส่งเคสให้ผู้เชี่ยวชาญ (Abstention Budget: <span id="budgetVal" style="color:#f59e0b">30</span>%)</label>
+      <input type="range" id="budgetSlider" min="0" max="60" step="2" value="30" />
+    </div>
+  </div>
+
+  <div class="kpis">
+    <div class="kpi">
+      <div class="k-label">🟢 ปล่อยผ่านอัตโนมัติ (Benign)</div>
+      <div class="k-val c-green" id="kBenign">-</div>
+      <div class="k-sub">มั่นใจว่าเป็นทราฟฟิกปกติ</div>
+    </div>
+    <div class="kpi">
+      <div class="k-label">🔴 บล็อกอัตโนมัติ (Attack)</div>
+      <div class="k-val c-red" id="kAttack">-</div>
+      <div class="k-sub">มั่นใจว่าเป็นการโจมตี</div>
+    </div>
+    <div class="kpi">
+      <div class="k-label">🟡 ปฏิเสธการตัดสินใจ (Abstain)</div>
+      <div class="k-val c-yellow" id="kAbstain">-</div>
+      <div class="k-sub">ส่งเข้าคิว SOC Analyst ตรวจสอบ</div>
+    </div>
+    <div class="kpi">
+      <div class="k-label">📉 Selective Risk (Error Rate)</div>
+      <div class="k-val c-blue" id="kRisk">-</div>
+      <div class="k-sub">ความผิดพลาดเฉพาะเคสที่ AI ตัดสินใจเอง</div>
+    </div>
+    <div class="kpi">
+      <div class="k-label">🛡️ Attack Safe Handling</div>
+      <div class="k-val c-green" id="kSafe">-</div>
+      <div class="k-sub">สัดส่วนการโจมตีที่ถูกบล็อกหรือส่งตรวจ</div>
+    </div>
+  </div>
+
+  <div class="panel">
+    <div class="panel-head">
+      <h3>จำลองการตรวจจับทราฟฟิกแบบ Real-Time (2,000 Flows ที่สุ่มจากชุดทดสอบจริง)</h3>
+      <div class="btn-group" id="filterBtns">
+        <button data-f="mixed" class="active">ผสม (Attack + Normal)</button>
+        <button data-f="abstain">🟡 เฉพาะเคสที่ส่งตรวจ</button>
+        <button data-f="attacks">🔴 เฉพาะ Attack จริง</button>
+        <button data-f="errors">⚠️ เฉพาะที่หลุดพลาด</button>
+      </div>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Flow #</th>
+            <th>Ground Truth</th>
+            <th>Calibrated P(Attack)</th>
+            <th>Mahalanobis OOD</th>
+            <th>Hybrid Score</th>
+            <th>System Decision</th>
+          </tr>
+        </thead>
+        <tbody id="flowTable"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="panel">
+    <div class="panel-head"><h3>📊 กราฟผลการทดลองวิจัย (Publication Figures — 6 Seeds + OOD Defense)</h3></div>
+    <div class="plots">
+      <div class="plot-card">
+        <img src="img/reliability_diagram.png" alt="Reliability Diagram" />
+        <div class="plot-cap">รูปที่ 1: Reliability Diagram เปรียบเทียบ ID vs. Zero-Day (OOD) Shift</div>
+      </div>
+      <div class="plot-card">
+        <img src="img/defense_risk_coverage.png" alt="Defense Risk-Coverage" />
+        <div class="plot-cap">รูปที่ 2: Risk-Coverage Curve — Hybrid Gate ลด OOD AURC ลง 67.3%</div>
+      </div>
+      <div class="plot-card">
+        <img src="img/multiseed_comparison_ci95.png" alt="Multi-Seed 95% CI" />
+        <div class="plot-cap">รูปที่ 3: ผลเฉลี่ย ± 95% CI จาก 6 Seeds พร้อม Wilcoxon Test (p = 0.03125)</div>
+      </div>
+      <div class="plot-card">
+        <img src="img/ood_score_distributions.png" alt="OOD Score Distributions" />
+        <div class="plot-cap">รูปที่ 4: การแยกทราฟฟิก Zero-Day ออกจาก ID ด้วย Hybrid Gate (AUROC = 0.7266)</div>
+      </div>
+    </div>
+  </div>
+
+  <footer>Uncertainty-Aware IDS Research Prototype • Zero-Backend Real-Time Browser Engine</footer>
+</div>
+
+<script src="data.js"></script>
+<script>
+let currentFilter = 'mixed';
+
+function quantile(arr, q) {
+  const sorted = [...arr].sort((a, b) => a - b);
+  const pos = (sorted.length - 1) * q;
+  const base = Math.floor(pos);
+  const rest = pos - base;
+  return sorted[base + 1] !== undefined ? sorted[base] + rest * (sorted[base + 1] - sorted[base]) : sorted[base];
+}
+
+function render() {
+  const split = document.getElementById('splitSel').value;
+  const mode = document.getElementById('modeSel').value;
+  const budgetPct = parseInt(document.getElementById('budgetSlider').value, 10);
+  document.getElementById('budgetVal').textContent = budgetPct;
+
+  const sp = window.IDS_DEMO_DATA.splits[split];
+  const score = mode === 'hybrid' ? sp.uh : (mode === 'maha' ? sp.um : sp.uc);
+  const n = sp.y.length;
+
+  let thr = Infinity;
+  if (budgetPct > 0) {
+    thr = quantile(score, 1.0 - budgetPct / 100.0);
+  }
+
+  let nBenign = 0, nAttack = 0, nAbstain = 0;
+  let accTotal = 0, accErrors = 0;
+  let attTotal = 0, attSafe = 0;
+  const rows = [];
+
+  for (let i = 0; i < n; i++) {
+    const isAbstain = budgetPct > 0 && score[i] >= thr;
+    const pred = sp.pred[i];
+    const y = sp.y[i];
+    let decision = 'BENIGN';
+
+    if (isAbstain) {
+      nAbstain++;
+      decision = 'ABSTAIN';
+    } else {
+      accTotal++;
+      if (pred !== y) accErrors++;
+      if (pred === 1) { nAttack++; decision = 'ATTACK'; }
+      else { nBenign++; decision = 'BENIGN'; }
+    }
+
+    if (y === 1) {
+      attTotal++;
+      if (isAbstain || pred === 1) attSafe++;
+    }
+
+    rows.push({ idx: i, y, p: sp.p[i], um: sp.um[i], uh: sp.uh[i], pred, isAbstain, decision });
+  }
+
+  const selRisk = accTotal > 0 ? (100.0 * accErrors / accTotal) : 0.0;
+  const safeRate = attTotal > 0 ? (100.0 * attSafe / attTotal) : 100.0;
+
+  document.getElementById('kBenign').textContent = `${nBenign.toLocaleString()} (${(100*nBenign/n).toFixed(1)}%)`;
+  document.getElementById('kAttack').textContent = `${nAttack.toLocaleString()} (${(100*nAttack/n).toFixed(1)}%)`;
+  document.getElementById('kAbstain').textContent = `${nAbstain.toLocaleString()} (${(100*nAbstain/n).toFixed(1)}%)`;
+  document.getElementById('kRisk').textContent = `${selRisk.toFixed(2)}%`;
+  document.getElementById('kSafe').textContent = `${safeRate.toFixed(1)}%`;
+
+  let shown = [];
+  if (currentFilter === 'mixed') {
+    const atts = rows.filter(r => r.y === 1).slice(0, 12);
+    const norms = rows.filter(r => r.y === 0).slice(0, 13);
+    shown = [...atts, ...norms];
+  } else if (currentFilter === 'abstain') {
+    shown = rows.filter(r => r.isAbstain).slice(0, 25);
+  } else if (currentFilter === 'attacks') {
+    shown = rows.filter(r => r.y === 1).slice(0, 25);
+  } else if (currentFilter === 'errors') {
+    shown = rows.filter(r => !r.isAbstain && r.pred !== r.y).slice(0, 25);
+  }
+
+  const tbody = document.getElementById('flowTable');
+  if (shown.length === 0) {
+    tbody.innerHTML = '<tr><td colspan="6" style="text-align:center;color:#9ca3af;padding:20px;">ไม่พบรายการในเงื่อนไขนี้ (ยอดเยี่ยม! ไม่มีเคสหลุดพลาด)</td></tr>';
+    return;
+  }
+
+  tbody.innerHTML = shown.map(s => {
+    const gt = s.y === 1 ? '<span class="badge b-red">Attack</span>' : '<span class="badge b-green">Normal</span>';
+    let dec = '';
+    if (s.decision === 'ABSTAIN') dec = '<span class="badge b-yellow">🟡 UNCERTAIN (Escalate)</span>';
+    else if (s.decision === 'ATTACK') dec = '<span class="badge b-red">🔴 BLOCK (Attack)</span>';
+    else dec = '<span class="badge b-green">🟢 ALLOW (Benign)</span>';
+    return `<tr>
+      <td>#${s.idx}</td>
+      <td>${gt}</td>
+      <td>${(s.p * 100).toFixed(2)}%</td>
+      <td>${s.um.toFixed(3)}</td>
+      <td>${s.uh.toFixed(3)}</td>
+      <td>${dec}</td>
+    </tr>`;
+  }).join('');
+}
+
+document.getElementById('splitSel').addEventListener('change', render);
+document.getElementById('modeSel').addEventListener('change', render);
+document.getElementById('budgetSlider').addEventListener('input', render);
+document.querySelectorAll('#filterBtns button').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('#filterBtns button').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    currentFilter = btn.dataset.f;
+    render();
+  });
+});
+
+render();
+</script>
+</body>
+</html>
